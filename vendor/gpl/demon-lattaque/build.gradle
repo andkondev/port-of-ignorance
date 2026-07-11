@@ -1,0 +1,91 @@
+plugins {
+    id "java"
+    id "org.teavm" version "0.15.0"
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencyLocking {
+    lockAllConfigurations()
+    lockMode = LockMode.STRICT
+}
+
+def teaVmDebug = providers.gradleProperty("demonTeaVmDebug")
+    .map { value -> value.toBoolean() }
+    .orElse(false)
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ["src"]
+            exclude "teavm/**"
+            exclude "com/cjmalloy/stratego/player/editor/**"
+        }
+        resources {
+            srcDirs = ["src"]
+            include "com/cjmalloy/stratego/resource/**"
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    // TeaVM 0.15's compiler-side class library is published for Java 17+.
+    options.release = 17
+    options.encoding = "UTF-8"
+}
+
+def nativeOracleClasses = layout.buildDirectory.dir("native-oracle/classes")
+
+tasks.register("compileNativeOracle", JavaCompile) {
+    source = fileTree("src") {
+        include "**/*.java"
+        exclude "teavm/**"
+        exclude "com/cjmalloy/stratego/player/editor/**"
+    }
+    classpath = files()
+    destinationDirectory = nativeOracleClasses
+    options.release = 8
+    options.encoding = "UTF-8"
+}
+
+tasks.register("nativeOracleJar", Jar) {
+    dependsOn tasks.named("compileNativeOracle")
+    archiveBaseName = "demon-lattaque-oracle"
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    from(nativeOracleClasses)
+    from("src/com/cjmalloy/stratego/resource") {
+        into "com/cjmalloy/stratego/resource"
+    }
+    manifest {
+        attributes("Main-Class": "com.cjmalloy.stratego.player.StrategoDriver")
+    }
+}
+
+dependencies {
+    teavm(teavm.libs.jso)
+}
+
+teavm {
+    all {
+        mainClass = "com.cjmalloy.stratego.player.LattaqueWorkerEntry"
+        outOfProcess = true
+        processMemory = 4096
+    }
+    wasmGC {
+        outputDir = layout.buildDirectory.dir("teavm")
+        relativePathInOutputDir = "wasm-gc"
+        targetFileName = "demon-lattaque.wasm"
+        copyRuntime = true
+        modularRuntime = true
+        sharedBuffer = false
+        strict = true
+        // Release artifacts are compact and contain no TeaVM debug metadata by default.
+        // For local parity diagnostics, run buildWasmGC with -PdemonTeaVmDebug=true.
+        obfuscated = !teaVmDebug.get()
+        sourceMap = false
+        debugInformation = teaVmDebug.get()
+    }
+}

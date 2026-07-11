@@ -1,0 +1,38 @@
+Port of Ignorance third-party notices
+
+Demon of Ignorance
+-------------------
+Component: Demon of Ignorance - L'Attaque adaptation
+License: GPL-3.0-or-later
+Upstream: https://github.com/braathwaate/stratego
+Upstream release: v0.13.4 (fd95e0c79c497521417918cc2dc77e661acfc37d)
+L'Attaque adaptation commit: 043cc2c15683e3ac6e064f15bda94520a61a186b
+Relevant modification date: 2026-07-10
+
+The tagged repository contents are the complete corresponding source for the
+modified browser engine. LICENSE contains the GNU GPL license text.
+SOURCE_IDENTITY.json and vendor/gpl/demon-lattaque/GPL_PORT_NOTES.md document
+the adaptation, modification date, exact source identity, and modified-file
+inventory. The repository also contains the exact GPL/dual-licensed
+TypeScript Worker modules and a standalone locked Worker build harness.
+
+TeaVM
+-----
+Version: 0.15.0
+Project: https://www.teavm.org/
+License: Apache License 2.0
+License text: APACHE-2.0.txt
+Upstream NOTICE: TEAVM-NOTICE.txt
+
+TeaVM compiles the Java engine and supplies its browser runtime. TeaVM build
+dependencies are pinned by the included Gradle lock and verification metadata.
+
+Gradle Wrapper
+--------------
+Version: 8.14.3
+Project: https://gradle.org/
+License: Apache License 2.0
+License text: APACHE-2.0.txt
+
+The wrapper is included in the corresponding source so the browser engine can
+be rebuilt without a proprietary compiler or runtime.

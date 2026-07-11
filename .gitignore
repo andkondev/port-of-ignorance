@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+
+/src/generated/
+/vendor/gpl/demon-lattaque/.gradle/
+/vendor/gpl/demon-lattaque/build/
+/vendor/gpl/demon-lattaque/dist/
+/vendor/gpl/demon-worker-web/node_modules/
+/vendor/gpl/demon-worker-web/dist/

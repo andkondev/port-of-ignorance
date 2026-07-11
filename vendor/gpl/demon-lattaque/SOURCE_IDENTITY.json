@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "name": "Demon of Ignorance - L'Attaque adaptation",
+  "license": "GPL-3.0-or-later",
+  "upstream": {
+    "repository": "https://github.com/braathwaate/stratego",
+    "tag": "v0.13.4",
+    "commit": "fd95e0c79c497521417918cc2dc77e661acfc37d"
+  },
+  "adaptation": {
+    "commit": "043cc2c15683e3ac6e064f15bda94520a61a186b",
+    "date": "2026-07-10",
+    "description": "Pinned Java fork adapted to the 9x10 L'Attaque rules and TeaVM Worker protocol."
+  }
+}

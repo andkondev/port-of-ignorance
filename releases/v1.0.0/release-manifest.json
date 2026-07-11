@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "release": "v1.0.0",
+  "distributionName": "Port of Ignorance",
+  "license": "GPL-3.0-or-later",
+  "source": {
+    "repository": "https://github.com/andkondev/port-of-ignorance",
+    "commit": "cc1fdd90d82ec0f0ba0b2a6b491bcc566339695f",
+    "tree": "202436c8a87f5f2c39e60badaeae112cdd28c0f4",
+    "sourceCommitEpoch": 1783739247,
+    "correspondingSourceFileCount": 170,
+    "includedPaths": [
+      "vendor/gpl/demon-lattaque",
+      "vendor/gpl/demon-worker-web",
+      "src/demon/assets.ts",
+      "src/demon/protocol.ts",
+      "src/demon/worker.ts",
+      "src/demon/workerProtocol.ts"
+    ],
+    "upstream": {
+      "name": "Demon of Ignorance",
+      "repository": "https://github.com/braathwaate/stratego",
+      "tag": "v0.13.4",
+      "commit": "fd95e0c79c497521417918cc2dc77e661acfc37d"
+    },
+    "adaptation": {
+      "historicalCommit": "043cc2c15683e3ac6e064f15bda94520a61a186b",
+      "modificationDate": "2026-07-10",
+      "description": "Pinned Java fork adapted to the 9x10 L'Attaque rules and TeaVM Worker protocol."
+    }
+  },
+  "build": {
+    "command": "cd vendor/gpl/demon-worker-web && npm ci && npm run build",
+    "java": "OpenJDK 21.0.10 (64-bit)",
+    "node": "v24.13.0",
+    "gradle": "8.14.3",
+    "teaVm": "0.15.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.3",
+    "dependencyPins": {
+      "npmPackageLockSha256": "92d6a1e76e2f0c6f6a7818f677be7f0c7210d1971dc790a879326c65d6aee883",
+      "gradleLockfileSha256": "b824e1e9ae99cef91912647660e16d14795bca553af4b898b0c24ffcf543b298",
+      "gradleVerificationMetadataSha256": "17c728e7f9bc42ac7cdde141c24b10c7d70edad8c7bd7e992ea8aa70f1b1fefc",
+      "gradleWrapperJarSha256": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172"
+    }
+  },
+  "outputs": {
+    "host": {
+      "path": "vendor/gpl/demon-worker-web/dist/index.html",
+      "bytes": 368,
+      "sha256": "edc9d87d108f5f5d4dc68c94050df01a017c57456d05754b95e787febfa3e7b7"
+    },
+    "hostModule": {
+      "path": "vendor/gpl/demon-worker-web/dist/assets/index-BWlQNDZu.js",
+      "bytes": 1063,
+      "sha256": "90ed8bd5b06f9d3b5877d8d6f8c11d583dba64b29c9830b35418c13ea51ab1d6"
+    },
+    "worker": {
+      "path": "vendor/gpl/demon-worker-web/dist/assets/worker-BSnEWdU4.js",
+      "bytes": 4178,
+      "sha256": "83c5719d34a6df738690cae7004263b9d571520d204c0591c549ad18cac3b625"
+    },
+    "runtime": {
+      "path": "vendor/gpl/demon-worker-web/dist/assets/demon-lattaque-runtime-C5eANWvP.js",
+      "bytes": 16425,
+      "sha256": "d4fc035b410f444f79f49e3890643b8bfd644a02dcfc597e3fcaa8a07bafca08"
+    },
+    "wasm": {
+      "path": "vendor/gpl/demon-worker-web/dist/assets/demon-lattaque-D1XZLEpb.wasm",
+      "bytes": 655200,
+      "sha256": "b042e552f872c0f700c61f19a78a41ad1455626daabb8ee1089857f883ef4be4"
+    }
+  }
+}
